@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "musicxml-transposer-mcp"
+version = "0.1.0"
+description = "Zero-dependency MusicXML inspector, key transposer (with vocal clef rules & wind presets), and MCP server"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+keywords = ["musicxml", "music", "sheet-music", "transposition", "mcp", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+
+[project.urls]
+Homepage = "https://sheetmusictools.com/free-tools/"
+Documentation = "https://sheetmusictools.com/tools/pdf-to-musicxml/"
+
+[project.scripts]
+musicxml-transposer = "musicxml_transposer_mcp.cli:main"
+musicxml-transposer-mcp = "musicxml_transposer_mcp.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
